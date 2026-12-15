@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+.vercel
+node_modules
+.next
+.source
+*.tsbuildinfo
+**/.env*
+Dockerfile
+.dockerignore

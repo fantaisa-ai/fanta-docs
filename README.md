@@ -49,6 +49,22 @@ The 2.0 preview was checked against `fanta-edit` remote `main` commit `d4fe64713
 
 The Claude Code plugin that the `plugin/` pages document lives in [Fanta-JS](https://github.com/jeanc18rlos/Fanta-JS), under `plugin/` and `.claude-plugin/`. Keep those pages aligned with it. Draft platform/API files in a working checkout should be verified against the live backend before publication.
 
+## Run on Cloud Run
+
+The `Dockerfile` builds a standalone Next.js server. It runs as a non-root user and listens on `$PORT`
+(8080 by default).
+
+It needs no build args and no runtime secrets.
+
+Build and run it locally:
+
+```sh
+docker build -t fanta-docs .
+docker run --rm -p 3000:8080 fanta-docs   # http://localhost:3000
+```
+
+Cloud Run runs amd64 images: on an Apple Silicon Mac, add `--platform linux/amd64` to the build.
+
 ## Deploy
 
 Import this GitHub repository into Vercel as a Next.js project. The `main` branch is the production source. After the initial import, Vercel can build each pushed commit automatically.

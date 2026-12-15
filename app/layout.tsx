@@ -8,9 +8,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
-const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'https://fanta-docs.vercel.app';
+const baseUrl = 'https://docs.fantaisa.net';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
